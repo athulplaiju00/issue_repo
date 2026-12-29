@@ -7,6 +7,14 @@ description: Context and working rules for the issue_repo project, a FastAPI RAG
 
 Python FastAPI backend for Retrieval-Augmented Generation over system issues (tickets).
 
+## Product overview
+
+Aspire Systems' knowledge repository lets users add new issues and track them with filters for status, affected module, issue ID and description text. Each issue, with its title and description, is stored as an OpenAI embedding in Oracle vector storage. Users can view summary metrics across all issues and browse the module and submodule lists that organize them.
+
+When a user asks a question about existing issues in natural language, the system retrieves the most relevant content from the backend vectors and presents it in clear, step-by-step format. If nothing relevant is found, the system checks the web and responds in the same step-by-step format.
+
+Responses to users should always use the step-by-step format, including answers from the web fallback.
+
 ## Layout
 
 - `app/main.py`: FastAPI app entry point. Configures CORS and includes all routers.
